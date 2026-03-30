@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QuickFund – Get Your Loan Approved Fast</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --card: #111827;
+    --accent: #00e5a0;
+    --accent2: #0077ff;
+    --text: #f0f4ff;
+    --muted: #8892a4;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background glow blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -10%;
+    left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,119,255,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -10%;
+    right: -10%;
+    width: 450px; height: 450px;
+    background: radial-gradient(circle, rgba(0,229,160,0.14) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--text) 40%, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+
+  .field-group { margin-bottom: 1.6rem; }
+
+  .field-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .field-group label span {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.08);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,160,0.5);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--accent) var(--val, 0%), rgba(255,255,255,0.08) var(--val, 0%));
+    height: 6px;
+    border-radius: 99px;
+  }
+
+  .range-bounds {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.25);
+    margin-top: 0.3rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.8rem 0;
+  }
+
+  .monthly-display {
+    background: rgba(0,229,160,0.06);
+    border: 1px solid rgba(0,229,160,0.2);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.8rem;
+  }
+
+  .monthly-display .label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .monthly-display .amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .apply-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent) 0%, #00b87a 100%);
+    color: #0a0f1e;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 30px rgba(0,229,160,0.3);
+  }
+
+  .apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px rgba(0,229,160,0.45);
+  }
+
+  .apply-btn:active { transform: translateY(0); }
+
+  .perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .perk {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 0.5rem;
+    text-align: center;
+  }
+
+  .perk .icon { font-size: 1.2rem; margin-bottom: 0.35rem; }
+  .perk .title { font-weight: 600; font-size: 0.78rem; color: var(--text); }
+  .perk .desc { font-size: 0.7rem; color: var(--muted); margin-top: 0.1rem; }
+
+  footer {
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="logo">Quick<span>Fund</span></div>
+
+<div class="card">
+  <h1>Get Your Loan<br>Approved Fast</h1>
+  <p class="subtitle">Quick approval &bull; Competitive rates &bull; Flexible terms</p>
+
+  <div class="section-label">Loan Calculator</div>
+
+  <div class="field-group">
+    <label>Loan Amount <span id="amountVal">$1,000</span></label>
+    <input type="range" id="amount" min="200" max="10000" step="50" value="1000" oninput="calc()"/>
+    <div class="range-bounds"><span>$200</span><span>$10,000</span></div>
+  </div>
+
+  <div class="field-group">
+    <label>Loan Term <span id="termVal">12 months</span></label>
+    <input type="range" id="term" min="6" max="60" step="6" value="12" oninput="calc()"/>
+    <div class="range-bounds"><span>6 months</span><span>60 months</span></div>
+  </div>
+
+  <div class="monthly-display">
+    <div>
+      <div class="label">Monthly Payment</div>
+    </div>
+    <div class="amount" id="monthly">$98.33</div>
+  </div>
+
+  <button class="apply-btn" onclick="applyNow()">APPLY NOW →</button>
+
+  <div class="perks">
+    <div class="perk">
+      <div class="icon">⚡</div>
+      <div class="title">Fast Approval</div>
+      <div class="desc">Within 24 hours</div>
+    </div>
+    <div class="perk">
+      <div class="icon">💰</div>
+      <div class="title">Low Rates</div>
+      <div class="desc">From 18%</div>
+    </div>
+    <div class="perk">
+      <div class="icon">🔒</div>
+      <div class="title">Secure</div>
+      <div class="desc">Bank-level</div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 QuickFund. All rights reserved.</footer>
+
+<script>
+  const rateAnnual = 0.18;
+
+  function calc() {
+    const amount = +document.getElementById('amount').value;
+    const term = +document.getElementById('term').value;
+
+    document.getElementById('amountVal').textContent = '$' + amount.toLocaleString();
+    document.getElementById('termVal').textContent = term + ' months';
+
+    const monthlyRate = rateAnnual / 12;
+    const payment = (amount * monthlyRate * Math.pow(1 + monthlyRate, term)) /
+                    (Math.pow(1 + monthlyRate, term) - 1);
+
+    document.getElementById('monthly').textContent = '$' + payment.toFixed(2);
+
+    // Update range track fill
+    updateTrack('amount', 200, 10000);
+    updateTrack('term', 6, 60);
+  }
+
+  function updateTrack(id, min, max) {
+    const el = document.getElementById(id);
+    const pct = ((el.value - min) / (max - min)) * 100;
+    el.style.setProperty('--val', pct + '%');
+    // Inline track gradient via style
+    el.style.background = `linear-gradient(to right, #00e5a0 ${pct}%, rgba(255,255,255,0.08) ${pct}%)`;
+  }
+
+  function applyNow() {
+    const amount = document.getElementById('amount').value;
+    const term = document.getElementById('term').value;
+    alert(`Application submitted!\nAmount: $${Number(amount).toLocaleString()}\nTerm: ${term} months\n\nWe'll contact you within 24 hours.`);
+  }
+
+  // Init
+  calc();
+</script>
+</body>
+</html>
